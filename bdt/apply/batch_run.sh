@@ -9,12 +9,14 @@ START_TIME=$SECONDS
 export INDEX=${SLURM_ARRAY_TASK_ID}
 
 
-MODEL_NAME=HL3_ctwise
+MODEL_NAME=data_26cx_mc_26g5_secondHalf_secondTry
 
 # IO_PREFIX=data/lhc22.apass7/all/noConstr/$MODEL_NAME # 976
 # IO_PREFIX=mc/lhc24e3/all/noConstr/$MODEL_NAME # 403
 
-IO_PREFIX=HL/data/HF_LHC23_pass4_Thin_small_2P3PDstar/515291_allData # 1
+# IO_PREFIX=HL/data/HF_LHC23_pass4_Thin_small_2P3PDstar/515291_allData # 1
+
+IO_PREFIX=HL/mc/HF_LHC26g5_All/786443
 
 TREES_DIR=plainer
 # TREES_DIR=ali2atree
@@ -36,7 +38,8 @@ mkdir -p $LOG_DIR/error
 
 cd $WORK_DIR/$INDEX
 
-SLICE_VAR_RANGES=('0.006' '0.0105' '0.015' '0.021' '0.027' '0.048')
+# SLICE_VAR_RANGES=('0.006' '0.0105' '0.015' '0.021' '0.027' '0.048')
+SLICE_VAR_RANGES=('1' '2' '3' '4' '5' '8' '12' '20')
 
 for ((ISLICEVAR = 1; ISLICEVAR < ${#SLICE_VAR_RANGES[@]}; ISLICEVAR++)); do
 export ISLICEVAR
@@ -48,12 +51,12 @@ source /usr/local/install/bin/thisroot.sh
 
 python3 $MACRO_DIR/apply_BDT_to_data.py --config-file $CONFIG_DIR/config.train.yaml \
                                         --config-file-sel $CONFIG_DIR/config.train_selection.yaml \
-                                        --input-file $INPUT_DIR/PlainTree.$INDEX.root \
+                                        --input-file $INPUT_DIR/PlainTree.secondHalf.$INDEX.root \
                                         --tree-name pTree \
-                                        --model-file $MODEL_DIR/model/$ISLICEVAR/BDTmodel_ct_0_0_v1.pkl \
+                                        --model-file $MODEL_DIR/model/$ISLICEVAR/BDTmodel_pT_${SLICE_VAR_LO}_${SLICE_VAR_HI}_v1.pkl \
                                         --output-directory $WORK_DIR/$INDEX \
-                                        --slice-var-name fLiteCt \
-                                        --slice-var-interval ${SLICE_VAR_LO} ${SLICE_VAR_HI} >& log_ct_${ISLICEVAR}.$INDEX.txt
+                                        --slice-var-name fKFPt \
+                                        --slice-var-interval ${SLICE_VAR_LO} ${SLICE_VAR_HI} >& log_pT_${ISLICEVAR}.$INDEX.txt
 
 EOF
 # EOF to trigger the end of the singularity command
@@ -64,9 +67,9 @@ mv $BATCH_LOG_DIR/error/$INDEX.err.log $LOG_DIR/error
 CP $MACRO_DIR apply_BDT_to_data.py $LOG_DIR/jobs
 CP $CONFIG_DIR config.train.yaml $LOG_DIR/jobs
 CP $CONFIG_DIR config.train_selection.yaml $LOG_DIR/jobs
-mv appliedBdt.root appliedBdt.ct_${ISLICEVAR}.$INDEX.root
-mkdir -p $OUTPUT_DIR/ct_${ISLICEVAR}
-mv *root $OUTPUT_DIR/ct_${ISLICEVAR}
+mv appliedBdt.root appliedBdt.pT_${ISLICEVAR}.$INDEX.root
+mkdir -p $OUTPUT_DIR/pT_${ISLICEVAR}
+mv *root $OUTPUT_DIR/pT_${ISLICEVAR}
 done
 
 cd ..

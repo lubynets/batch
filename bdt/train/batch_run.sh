@@ -11,7 +11,7 @@ export INDEX=${SLURM_ARRAY_TASK_ID}
 PROJECT_DIR=/lustre/alice/users/lubynets/bdt
 
 WORK_DIR=$PROJECT_DIR/workdir
-OUTPUT_DIR=$PROJECT_DIR/outputs_train/data_26cx_mc_26g5
+OUTPUT_DIR=$PROJECT_DIR/outputs_train/data_26cx_mc_26g5_secondHalf_secondTry
 LOG_DIR=$OUTPUT_DIR/log
 BATCH_LOG_DIR=$PROJECT_DIR/log
 
@@ -62,7 +62,7 @@ source /usr/local/install/bin/thisroot.sh
 
 python3 $MACRO_DIR/train_multi_class_BDT.py --config-file $CONFIG_DIR/config.train.yaml \
                                             --config-file-sel $CONFIG_DIR/config.train_selection.yaml \
-                                            --input-files-mc-path $INPUT_DIR_MC/PlainTree \
+                                            --input-files-mc-path $INPUT_DIR_MC/PlainTree.apply \
                                             --input-files-mc-range $INPUT_FILES_MC_FROM $INPUT_FILES_MC_TO \
                                             --input-files-data-path $INPUT_DIR_DATA/PlainTree \
                                             --input-files-data-range $INPUT_FILES_DATA_FROM $INPUT_FILES_DATA_TO \

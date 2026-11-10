@@ -10,14 +10,14 @@ source /lustre/alice/users/lubynets/.export_tokens.sh
 
 export INDEX=${SLURM_ARRAY_TASK_ID}
 
-# Calculate JNDEX (cycles through 1, 2, 3)
-JNDEX=$(( (INDEX - 1) % 3 + 1 ))
-
-# Assign SUFFIX based on groups of 3
-SUFFIXES=(def dev-pkpi dev-pikp dev-pikpi dev-kkpi dev-pikk)
-SUFFIX=${SUFFIXES[$(( (INDEX - 1) / 3 ))]}
-
-export EXE_3PRONG_CC=o2-analysis-hf-candidate-creator-3prong-$SUFFIX
+# # Calculate JNDEX (cycles through 1, 2, 3)
+# JNDEX=$(( (INDEX - 1) % 3 + 1 ))
+#
+# # Assign SUFFIX based on groups of 3
+# SUFFIXES=(def dev-pkpi dev-pikp dev-pikpi dev-kkpi dev-pikk)
+# SUFFIX=${SUFFIXES[$(( (INDEX - 1) / 3 ))]}
+#
+# export EXE_3PRONG_CC=o2-analysis-hf-candidate-creator-3prong-$SUFFIX
 
 PROJECT_DIR=/lustre/alice/users/lubynets/CSTlc
 
@@ -64,9 +64,9 @@ MC_OR_DATA=mc
 # MC_OR_DATA=data
 
 JSON_FILE=/lustre/alice/users/lubynets/WORKDIR/lambda_c/prongsOrder/$MC_OR_DATA/configuration.json
-INPUT_FILE=/lustre/alice/users/lubynets/WORKDIR/lambda_c/prongsOrder/$MC_OR_DATA/AO2D.lite.root
-OUTPUT_DIR=/lustre/alice/users/lubynets/WORKDIR/lambda_c/prongsOrder/$MC_OR_DATA/farm_withmcbg/$INDEX
-LOG_DIR=$OUTPUT_DIR/../log
+INPUT_FILE=@/lustre/alice/users/lubynets/WORKDIR/lambda_c/prongsOrder/$MC_OR_DATA/filelists/fst.$INDEX.list
+OUTPUT_DIR=/lustre/alice/users/lubynets/WORKDIR/lambda_c/prongsOrder/$MC_OR_DATA/farm_grand2
+LOG_DIR=$OUTPUT_DIR/log
 
 export OPTIONS="-b --configuration json://$JSON_FILE --aod-file $INPUT_FILE --aod-memory-rate-limit 524288000 --shm-segment-size 10200547328 --resources-monitoring 2 --aod-parent-access-level 1 --aod-writer-keep $TREES_TO_SAVE"
 
@@ -84,7 +84,7 @@ alienv -w /scratch/alice/lubynets/alice2/sw enter O2Physics::latest
 o2-analysis-hf-tree-creator-lc-to-p-k-pi $OPTIONS | \
 o2-analysis-multcenttable $OPTIONS | \
 o2-analysis-hf-candidate-selector-lc $OPTIONS | \
-$EXE_3PRONG_CC $OPTIONS | \
+o2-analysis-hf-candidate-creator-3prong-def $OPTIONS | \
 o2-analysis-hf-pid-creator $OPTIONS | \
 o2-analysis-pid-tof-merge $OPTIONS | \
 o2-analysis-mccollision-converter $OPTIONS | \
@@ -98,10 +98,10 @@ EOF
 # EOF to trigger the end of the singularity command
 
 rm QAResults.root
-mv performanceMetrics.json performanceMetrics.$SUFFIX.$JNDEX.json
-mv dpl-config.json dpl-config.$SUFFIX.$JNDEX.json
-mv AnalysisResults.root AnalysisResults.$SUFFIX.$JNDEX.root
-mv AnalysisResults_trees.root AnalysisResults_trees.$SUFFIX.$JNDEX.root
+mv performanceMetrics.json performanceMetrics.$INDEX.json
+mv dpl-config.json dpl-config.$INDEX.json
+mv AnalysisResults.root AnalysisResults.$INDEX.root
+mv AnalysisResults_trees.root AnalysisResults_trees.$INDEX.root
 mv *root $OUTPUT_DIR
 mv *json $LOG_DIR/jobs
 mv log* $LOG_DIR/jobs

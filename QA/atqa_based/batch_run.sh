@@ -52,7 +52,7 @@ EXE=mass_bdt_qa_thn
 # EXE=yield_lifetime_qa_thn
 # EXE=corrBg_qa
 
-IO_SUFFIX=HL/data/HF_LHC26ax_pass1_Thin_medium_2P3PDstar/789186 MC_OR_DATA=data
+IO_SUFFIX=HL/data/HF_LHC26ac_pass1_Thin_medium_2P3PDstar/792931 MC_OR_DATA=data
 # IO_SUFFIX=HL/data/HF_LHC24h1d_All/786092 MC_OR_DATA=data
 
 # WEIGHTS_FILE=/lustre/alice/users/lubynets/QA/input/ptWeight.root
@@ -84,6 +84,12 @@ if [[ $EXE == "treeKF_qa" || $EXE == "varCorr_qa" || $EXE == "bdt_qa" || $EXE ==
   done
 fi
 
+if [[ $INDEX == 1 ]]; then
+  IS_FIRST_JOB=1
+else
+  IS_FIRST_JOB=0
+fi
+
 if [[ $EXE == "treeKF_qa" || $EXE == "corrBg_qa" ]]; then
   ARGS="filelist.list"  # mc_qa treeKF_qa corrBg_qa
 elif [[ $EXE == "varCorr_qa" || $EXE == "bdt_qa" || $EXE == "mass_qa" ]]; then
@@ -96,7 +102,7 @@ elif [[ $EXE == "mass_bdt_qa_thn" ]]; then
     cp $INPUT_FILE .
     INPUT_FILE=$(basename $INPUT_FILE)
   fi
-  ARGS="$INPUT_FILE 0" # mass_bdt_qa_thn
+  ARGS="-i $INPUT_FILE -r 0 -m $IS_FIRST_JOB" # mass_bdt_qa_thn
 elif [[ $EXE == "yield_lifetime_qa_thn" ]]; then
   ARGS="${FILELIST}:$INDEX $WEIGHTS_FILE" # yield_lifetime_qa_thn
 fi
@@ -119,6 +125,8 @@ mv $EXE.root $OUTPUT_DIR/$EXE.$INDEX.root
 mv log* $LOG_DIR/jobs
 CP $SOFT_DIR_AT/share $EXE.cpp $LOG_DIR
 CP $SOFT_DIR_QA2/share $EXE.cpp $LOG_DIR
+CP $SOFT_DIR_QA2/share qa2Version.txt $LOG_DIR
+CP $SOFT_DIR_QA2/share qa2Diff.patch $LOG_DIR
 
 cd ..
 rm -r $INDEX
