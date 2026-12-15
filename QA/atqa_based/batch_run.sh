@@ -52,8 +52,8 @@ EXE=mass_bdt_qa_thn
 # EXE=yield_lifetime_qa_thn
 # EXE=corrBg_qa
 
-IO_SUFFIX=HL/data/HF_LHC26ac_pass1_Thin_medium_2P3PDstar/792931 MC_OR_DATA=data
-# IO_SUFFIX=HL/data/HF_LHC24h1d_All/786092 MC_OR_DATA=data
+IO_SUFFIX=HL/data/HF_LHC26ax_pass1_Thin_medium_2P3PDstar/789186 MC_OR_DATA=data
+# IO_SUFFIX=HL/data/HF_LHC24h1d_All/804357 MC_OR_DATA=data
 
 # WEIGHTS_FILE=/lustre/alice/users/lubynets/QA/input/ptWeight.root
 
@@ -62,7 +62,7 @@ INPUT_DIR_PREFIX=CSTlc
 
 INPUT_DIR=/lustre/alice/users/lubynets/$INPUT_DIR_PREFIX/outputs/$IO_SUFFIX
 FILELIST=$INPUT_DIR/localAnalysisResultsList.txt
-OUTPUT_DIR=$PROJECT_DIR_LUSTRE/outputs/$EXE/$IO_SUFFIX/ctbin2
+OUTPUT_DIR=$PROJECT_DIR_LUSTRE/outputs/$EXE/$IO_SUFFIX/ctbin3
 # OUTPUT_DIR=$PROJECT_DIR_LUSTRE/outputs/$EXE/draft
 WORK_DIR_LUSTRE=$PROJECT_DIR_LUSTRE/workdir
 WORK_DIR_TMP=$PROJECT_DIR_TMP/workdir

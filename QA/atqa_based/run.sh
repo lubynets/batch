@@ -1,16 +1,16 @@
 #!/bin/bash
 #####################################################################
 
-WHERE_TO_RUN=lustre
+# WHERE_TO_RUN=lustre
 # WHERE_TO_RUN=tmp_jobonly
-# WHERE_TO_RUN=tmp_jobandinput
+WHERE_TO_RUN=tmp_jobandinput
 
 A_LOW=1
-A_HIGH=4
+A_HIGH=10
 # TIME_LIMIT=00:20:00 PARTITION=debug
 # TIME_LIMIT=00:50:00 PARTITION=main
-TIME_LIMIT=02:50:00 PARTITION=long
-# TIME_LIMIT=03:50:00 PARTITION=main,long
+# TIME_LIMIT=02:50:00 PARTITION=long
+TIME_LIMIT=03:50:00 PARTITION=main,long
 # TIME_LIMIT=03:50:00 PARTITION=highmem
 
 IS_ARCHIVE_LOGS=true

@@ -23,8 +23,9 @@ export CONFIG_DIR=$PROJECT_DIR/config
 
 # IO_PREFIX=HL/mc/HF_LHC26g5_All/789374
 # IO_PREFIX=HL/data/HF_LHC23_pass4_Thin_2P3PDstar/778891
-# IO_PREFIX=HL/data/HF_LHC24h1d_All/786092
-IO_PREFIX=HL/data/HF_LHC26ac_pass1_Thin_medium_2P3PDstar.HF_LHC26ax_pass1_Thin_medium_2P3PDstar/792931.789186
+# IO_PREFIX=HL/data/HF_LHC24h1d_All/804357
+# IO_PREFIX=HL/data/HF_LHC26ac_pass1_Thin_medium_2P3PDstar.HF_LHC26ax_pass1_Thin_medium_2P3PDstar/792931.789186
+IO_PREFIX=data/HF_LHC25ae_OO_pass2_2P3PDstar/806576
 
 # LEFT_RANGES=(2.12 2.13 2.14 2.15 2.16 2.17 2.18) # 7
 # RIGHT_RANGES=(2.42 2.41 2.40 2.39 2.38 2.37 2.36) # 7
@@ -87,7 +88,7 @@ export SCORES="0.01 0.02 0.03 0.04 0.05 0.06 0.07 0.08 0.09 0.10 0.11 0.12 0.13 
 
 # export SCORES="0.00"
 
-export OUTPUT_DIR=$PROJECT_DIR/outputs/$IO_PREFIX/fixMS
+export OUTPUT_DIR=$PROJECT_DIR/outputs/$IO_PREFIX/cut2/fixMS
 # export OUTPUT_DIR=$PROJECT_DIR/outputs/${IO_PREFIX}_NPltcut
 if [[ $PARTITION == "debug" ]]; then
   export OUTPUT_DIR=$PROJECT_DIR/outputs/draft
@@ -105,10 +106,11 @@ mkdir -p $OUTPUT_DIR/logs
 
 cd $WORK_DIR/$INDEX
 
-if [[ $IO_PREFIX == *"/mc/"* ]]; then
+if [[ $IO_PREFIX == *"mc"* ]]; then
   export CONFIG_FILE=config_massfitter.signal.json
-elif [[ $IO_PREFIX == *"/data/"* ]]; then
-  export CONFIG_FILE=config_massfitter.syst.json
+elif [[ $IO_PREFIX == *"data"* ]]; then
+#   export CONFIG_FILE=config_massfitter.syst.json
+  export CONFIG_FILE=config_massfitter.OO.json
 fi
 
 mkdir -p RawYields_Lc

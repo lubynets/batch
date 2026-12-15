@@ -40,8 +40,8 @@ fi
 
 IS_HAS_EVENT_INFO=false
 
-# IO_SUFFIX=HL/mc/HF_LHC24h1d_All/776257 IS_MC=true
-IO_SUFFIX=HL/data/HF_LHC26ax_pass1_Thin_small_2P3PDstar/788158 IS_MC=false
+IO_SUFFIX=HL/mc/HF_LHC26g5_All/810047 IS_MC=false
+# IO_SUFFIX=HL/data/HF_LHC26ax_pass1_Thin_small_2P3PDstar/788158 IS_MC=false
 
 INPUT_DIR=/lustre/alice/users/lubynets/CSTlc/outputs/$IO_SUFFIX
 
@@ -60,7 +60,7 @@ mkdir -p $LOG_DIR/jobs
 
 cd $WORK_DIR_TMP/$INDEX
 
-INPUT_FILE=$(ReadNthLine $INPUT_DIR/localAO2DList.txt $INDEX)
+INPUT_FILE=$(ReadNthLine $INPUT_DIR/localAO2DList_1.txt $INDEX)
 if [[ "$WHERE_TO_RUN" == "tmp_jobandinput" ]]; then
   cp $INPUT_FILE .
   INPUT_FILE=$(basename $INPUT_FILE)
